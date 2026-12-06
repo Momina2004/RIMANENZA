@@ -6,11 +6,11 @@ const API_URL = 'http://127.0.0.1:8000'
 
 const categories = ['All', 'Wood', 'Metal', 'Textile', 'Construction']
 
-const materialIcons = {
-  Wood: '🪵',
-  Metal: '🔩',
-  Textile: '🧵',
-  Construction: '🧱',
+const materialImages = {
+  Wood: 'https://images.unsplash.com/photo-1681752972950-6229ca099fbc?auto=format&fit=crop&w=800&q=80',
+  Metal: 'https://images.unsplash.com/photo-1723365316514-8509dea457f2?auto=format&fit=crop&w=800&q=80',
+  Textile: 'https://images.unsplash.com/photo-1759405327498-9cdb5313d078?auto=format&fit=crop&w=800&q=80',
+  Construction: 'https://images.unsplash.com/photo-1773649967822-d3f31c88a16e?auto=format&fit=crop&w=800&q=80',
 }
 
 function App() {
@@ -22,7 +22,6 @@ function App() {
   const [showForm, setShowForm] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
-  // Material matching state
   const [showMatchForm, setShowMatchForm] = useState(false)
   const [matching, setMatching] = useState(false)
   const [matchResults, setMatchResults] = useState(null)
@@ -55,7 +54,7 @@ function App() {
     setError('')
 
     const formData = new FormData(event.target)
-    
+
     const newMaterial = {
       name: formData.get('name'),
       category: formData.get('category'),
@@ -64,11 +63,11 @@ function App() {
       unit: formData.get('unit'),
       location: formData.get('location'),
       price: formData.get('price')
-      ? Number(formData.get('price'))
-      : null,
+        ? Number(formData.get('price'))
+        : null,
       phone: String(formData.get('phone') || '').trim() || null,
     }
-    
+
     try {
       const response = await fetch(`${API_URL}/materials/`, {
         method: 'POST',
@@ -97,7 +96,6 @@ function App() {
     }
   }
 
-  // Find materials matching the user's requirements
   async function handleFindMatches(event) {
     event.preventDefault()
     setMatching(true)
@@ -146,10 +144,53 @@ function App() {
     return matchesCategory && matchesSearch
   })
 
+  function MaterialCard({ material, showPrice = false }) {
+    return (
+      <article className="material-card">
+        <div className="material-image">
+          <img
+            src={materialImages[material.category] || materialImages.Wood}
+            alt={`${material.category} material`}
+          />
+          <small>{material.category}</small>
+        </div>
+
+        <div className="material-info">
+          <h3>{material.name}</h3>
+          <p>{material.quantity} {material.unit} available</p>
+          <span className="material-location">📍 {material.location}</span>
+
+          {material.description && <p>{material.description}</p>}
+
+          {showPrice && (
+            <p className="material-price">
+              {material.price == null
+                ? 'Price on request'
+                : `Rs. ${Number(material.price).toLocaleString('en-PK')}`}
+            </p>
+          )}
+
+          {material.phone && (
+            <a
+              className="contact-button"
+              href={`https://wa.me/${material.phone.replace(/\D/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Contact Supplier on WhatsApp ↗
+            </a>
+          )}
+        </div>
+      </article>
+    )
+  }
+
   return (
     <div className="app">
       <nav className="navbar">
-        <a className="brand" href="#">RIMANENZA<span>.</span></a>
+        <a className="brand" href="#">
+          <img src="/rimanenza-logo.png" alt="RIMANENZA" />
+        </a>
 
         <div className="nav-links">
           <a href="#browse">Browse Materials</a>
@@ -164,7 +205,6 @@ function App() {
       </nav>
 
       <main>
-        {/* Hero section */}
         <section className="hero">
           <div className="hero-content">
             <span className="eyebrow">♻ THE FUTURE OF MATERIAL REUSE</span>
@@ -192,34 +232,28 @@ function App() {
 
           <div className="hero-art">
             <div className="art-circle"></div>
-            <div className="art-card art-card-one">♻️<span>Reuse</span></div>
-            <div className="art-card art-card-two">🌱<span>Renew</span></div>
-            <div className="art-center">R<span>.</span></div>
+            <div className="art-card art-card-one">🌿<span>Reuse</span></div>
+            <div className="art-card art-card-two">♻️<span>Recycle</span></div>
+            <div className="art-center">R</div>
             <div className="art-caption">
-              Materials deserve<br />a second chance.
+              Turning leftovers <br />into opportunities.
             </div>
           </div>
         </section>
 
-        {/* Statistics */}
-        <section className="stats">
-          <div><strong>01</strong><span>Discover materials</span></div>
-          <div><strong>02</strong><span>Connect with suppliers</span></div>
-          <div><strong>03</strong><span>Give resources a new life</span></div>
-        </section>
+        <section className="stats"></section>
 
-        {/* Browse materials */}
         <section className="browse-section" id="browse">
           <div className="section-heading">
             <div>
               <span className="eyebrow">THE MATERIAL EXCHANGE</span>
               <h2>Find your next <span>resource.</span></h2>
               <p>Explore leftover materials available for reuse.</p>
-            </div>
 
-            <a href="#list-material" className="text-link">
-              Have materials to share? ↗
-            </a>
+              <a href="#list-material" className="text-link share-link">
+                Have materials to share? ↗
+              </a>
+            </div>
           </div>
 
           <div className="search-box">
@@ -236,9 +270,7 @@ function App() {
             {categories.map((category) => (
               <button
                 key={category}
-                className={
-                  activeCategory === category ? 'category active' : 'category'
-                }
+                className={activeCategory === category ? 'category active' : 'category'}
                 onClick={() => setActiveCategory(category)}
               >
                 {category}
@@ -254,33 +286,7 @@ function App() {
             )}
 
             {!loading && !error && filteredMaterials.map((material) => (
-              <article className="material-card" key={material.id}>
-                <div className="material-image">
-                  <span>{materialIcons[material.category] || '♻️'}</span>
-                  <small>{material.category}</small>
-                </div>
-
-                <div className="material-info">
-                  <h3>{material.name}</h3>
-                  <p>{material.quantity} {material.unit} available</p>
-
-                  <div className="material-footer">
-                    <span>📍 {material.location}</span>
-                    <strong>
-                      {material.phone && (
-                        <a
-                        className="contact-button"
-                        href={`https://wa.me/${material.phone.replace(/\D/g, '')}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >
-                          Contact Supplier on WhatsApp ↗
-                          </a>
-                        )}
-                    </strong>
-                  </div>
-                </div>
-              </article>
+              <MaterialCard key={material.id} material={material} />
             ))}
 
             {!loading && !error && filteredMaterials.length === 0 && (
@@ -291,7 +297,6 @@ function App() {
           </div>
         </section>
 
-        {/* Find matching materials */}
         <section className="match-section" id="find-matches">
           <div className="section-heading">
             <div>
@@ -354,11 +359,7 @@ function App() {
                   required
                 />
 
-                <button
-                  type="submit"
-                  className="primary-button"
-                  disabled={matching}
-                >
+                <button type="submit" className="primary-button" disabled={matching}>
                   {matching ? 'Finding Matches...' : 'Search for Materials ↗'}
                 </button>
 
@@ -375,9 +376,7 @@ function App() {
                 </button>
               </form>
 
-              {matchError && (
-                <p className="empty-state">{matchError}</p>
-              )}
+              {matchError && <p className="empty-state">{matchError}</p>}
 
               {matchResults !== null && (
                 <div className="match-results">
@@ -390,43 +389,11 @@ function App() {
                   ) : (
                     <div className="material-grid">
                       {matchResults.map((material) => (
-                        <article className="material-card" key={material.id}>
-                          <div className="material-image">
-                            <span>{materialIcons[material.category] || '♻️'}</span>
-                            <small>{material.category}</small>
-                          </div>
-
-                          <div className="material-info">
-                            <h3>{material.name}</h3>
-                            <p>
-                              {material.quantity} {material.unit} available
-                            </p>
-
-                            {material.description && (
-                              <p>{material.description}</p>
-                            )}
-
-                            {material.phone && (
-                              <a
-                              className="contact-button"
-                              href={`https://wa.me/${material.phone.replace(/\D/g, '')}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              >
-                                Contact Supplier on WhatsApp ↗
-                                </a>
-                              )}
-
-                            <div className="material-footer">
-                              <span>📍 {material.location}</span>
-                              <strong>
-                                {material.price == null
-                                  ? 'Price on request'
-                                  : `Rs. ${Number(material.price).toLocaleString('en-PK')}`}
-                              </strong>
-                            </div>
-                          </div>
-                        </article>
+                        <MaterialCard
+                          key={material.id}
+                          material={material}
+                          showPrice
+                        />
                       ))}
                     </div>
                   )}
@@ -436,7 +403,6 @@ function App() {
           )}
         </section>
 
-        {/* How it works */}
         <section className="how-section" id="how-it-works">
           <span className="eyebrow">SIMPLE BY DESIGN</span>
           <h2>Three steps. <span>One better future.</span></h2>
@@ -462,7 +428,6 @@ function App() {
           </div>
         </section>
 
-        {/* Add material */}
         <section className="cta-section" id="list-material">
           {showForm ? (
             <div>
@@ -471,12 +436,7 @@ function App() {
               <p>Enter the details of the leftover material you want to share.</p>
 
               <form onSubmit={handleAddMaterial}>
-                <input
-                  name="name"
-                  placeholder="Material name"
-                  required
-                  minLength="2"
-                />
+                <input name="name" placeholder="Material name" required minLength="2" />
 
                 <select name="category" required defaultValue="">
                   <option value="" disabled>Select category</option>
@@ -486,10 +446,7 @@ function App() {
                   <option value="Construction">Construction</option>
                 </select>
 
-                <textarea
-                  name="description"
-                  placeholder="Description (optional)"
-                />
+                <textarea name="description" placeholder="Description (optional)" />
 
                 <input
                   name="quantity"
@@ -500,17 +457,9 @@ function App() {
                   required
                 />
 
-                <input
-                  name="unit"
-                  placeholder="Unit (e.g. sheets, kg, rolls)"
-                  required
-                />
+                <input name="unit" placeholder="Unit (e.g. sheets, kg, rolls)" required />
 
-                <input
-                  name="location"
-                  placeholder="Location (e.g. Karachi)"
-                  required
-                />
+                <input name="location" placeholder="Location (e.g. Karachi)" required />
 
                 <input
                   name="price"
@@ -528,11 +477,7 @@ function App() {
                   title="Enter a valid WhatsApp number"
                 />
 
-                <button
-                  type="submit"
-                  className="primary-button"
-                  disabled={submitting}
-                >
+                <button type="submit" className="primary-button" disabled={submitting}>
                   {submitting ? 'Submitting...' : 'Submit Material ↗'}
                 </button>
 
@@ -553,10 +498,7 @@ function App() {
                 <p>Someone else might be looking for exactly what you have.</p>
               </div>
 
-              <button
-                className="primary-button"
-                onClick={() => setShowForm(true)}
-              >
+              <button className="primary-button" onClick={() => setShowForm(true)}>
                 Start sharing ↗
               </button>
             </>
@@ -565,8 +507,10 @@ function App() {
       </main>
 
       <footer id="about">
-        <a className="brand" href="#">RIMANENZA<span>.</span></a>
-        <p>Turning leftovers into opportunities.</p>
+        <a className="brand" href="#">
+          <img src="/rimanenza-logo.png" alt="RIMANENZA" />
+        </a>
+        <p>Give leftovers a second purpose.</p>
         <span>© 2026 RIMANENZA</span>
       </footer>
     </div>
