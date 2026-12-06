@@ -79,7 +79,7 @@ def match_materials(
             score += 35
         elif requested_name in available_name or available_name in requested_name:
             score += 25
-        elif any(
+        elif all(
             word in available_name
             for word in requested_name.split()
         ):
