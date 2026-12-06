@@ -1,30 +1,21 @@
+
 # RIMANENZA
 
 **Give leftovers a second purpose.**
 
-RIMANENZA is a material reuse platform designed to connect people and businesses with unused leftover materials to people who can put those materials to use.
+RIMANENZA is a material reuse platform that helps people and businesses share leftover materials and connect with others who can reuse them.
 
-## Problem
+## The Problem
 
-Usable leftover materials, such as wood offcuts, are often discarded because their availability, dimensions, and potential uses are not easily visible to others. This contributes to avoidable material waste.
+Usable leftover materials are often discarded because people who could use them don't know they're available. RIMANENZA makes these resources easier to discover and helps connect suppliers with potential buyers.
 
-## Proposed Solution
+## Features
 
-RIMANENZA aims to make leftover materials easier to discover and reuse through structured listings and dimension-based matching.
-
-The initial focus is on leftover wood and offcuts.
-
-## Planned Features
-
-- List leftover materials with photos and details.
-- Record material type, dimensions, quantity, and condition.
-- Browse, search, and filter available materials.
-- Match available offcuts against user requirements.
-- Help users identify materials suitable for their projects.
-- Estimate the amount of material reused and waste avoided.
-- Explore cutting-layout optimization as an advanced feature.
-
-*These are planned features; implementation is in progress.*
+- List leftover materials with category, description, quantity, unit, location, and optional price.
+- Add a WhatsApp number so interested users can contact the supplier directly.
+- Browse, search, and filter available material listings.
+- Find potential matches based on material name, category, quantity, unit, and location.
+- View listings and matching results through a web interface.
 
 ## Technology Stack
 
@@ -40,7 +31,7 @@ The initial focus is on leftover wood and offcuts.
 - SQLAlchemy
 
 **Database**
-- SQLite (planned)
+- SQLite
 
 ## Project Structure
 
@@ -51,20 +42,14 @@ RIMANENZA/
 │   │   ├── models/
 │   │   ├── routes/
 │   │   ├── schemas/
-│   │   ├── services/
-│   │   ├── __init__.py
+│   │   ├── database.py
 │   │   └── main.py
 │   └── requirements.txt
-├── data/
-├── docs/
 ├── frontend/
-│   ├── public/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
 │   │   ├── App.jsx
-│   │   └── main.jsx
+│   │   ├── App.css
+│   │   └── index.css
 │   ├── package.json
 │   └── vite.config.js
 ├── .gitignore
@@ -100,7 +85,7 @@ Activate it in Windows Git Bash:
 source backend/venv/Scripts/activate
 ```
 
-Install dependencies:
+Install the backend dependencies:
 
 ```bash
 pip install -r backend/requirements.txt
@@ -112,10 +97,10 @@ Start the API from the project root:
 uvicorn app.main:app --reload --app-dir backend
 ```
 
-API URLs:
+The backend will be available at:
 
 - API: http://127.0.0.1:8000
-- Interactive documentation: http://127.0.0.1:8000/docs
+- Interactive API documentation: http://127.0.0.1:8000/docs
 - Health check: http://127.0.0.1:8000/health
 
 ### 3. Set up the frontend
@@ -128,40 +113,22 @@ npm install
 npm run dev
 ```
 
-Frontend development server:
+Open the frontend at:
 
 http://localhost:5173/
 
-## Waste Impact
-
-Potential indicators for measuring impact include:
-
-- Number of leftover-material listings.
-- Quantity of material successfully reused.
-- Estimated material waste avoided.
-
-Impact figures will be reported only when supported by actual project data.
-
 ## Current Status
 
-- [x] GitHub repository created.
-- [x] React frontend scaffold created.
-- [x] FastAPI backend scaffold created.
-- [x] Backend API and health-check endpoints tested.
-- [x] Initial project structure prepared.
-- [ ] Material listing functionality.
-- [ ] Search and filtering.
-- [ ] Dimension-based matching.
-- [ ] Reuse impact calculations.
-- [ ] Working demonstration.
+The current prototype includes material listings, browsing and filtering, rule-based matching, and WhatsApp supplier contact. Matching results are based on listing details and are not AI-generated.
 
 ## Future Scope
 
+- Material dimensions and condition details.
+- Photo uploads for listings.
+- Reuse impact estimates based on actual platform activity.
 - Cutting-layout optimization.
-- More material categories.
-- Improved matching and recommendations.
-- Additional tools for estimating material reuse.
+- More material categories and improved matching.
 
 ---
 
-**RIMANENZA — Turning leftover materials into new possibilities.**
+**RIMANENZA — Turning leftovers into opportunities.**
