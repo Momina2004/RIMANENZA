@@ -3,7 +3,7 @@
 
 **Give leftovers a second purpose.**
 
-RIMANENZA is a material reuse platform that helps people and businesses share leftover materials and connect with others who can reuse them.
+RIMANENZA is a material exchange platform that helps individuals and businesses give leftover materials a second purpose. It makes reusable resources easier to discover, connects suppliers with potential users, and encourages more sustainable material practices.
 
 ## The Problem
 
@@ -46,10 +46,14 @@ RIMANENZA/
 │   │   └── main.py
 │   └── requirements.txt
 ├── frontend/
+│   ├── public/
+│   │   ├── rimanenza-logo.png
+│   │   └── rimanenza-favicon (1).png
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── index.css
+│   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
 ├── .gitignore
@@ -64,14 +68,14 @@ RIMANENZA/
 - Node.js and npm
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Momina2004/RIMANENZA.git
 cd RIMANENZA
 ```
 
-### 2. Set up the backend
+### 2. Set Up the Backend
 
 Create a virtual environment:
 
@@ -103,7 +107,7 @@ The backend will be available at:
 - Interactive API documentation: http://127.0.0.1:8000/docs
 - Health check: http://127.0.0.1:8000/health
 
-### 3. Set up the frontend
+### 3. Set Up the Frontend
 
 Open a second terminal at the project root:
 
@@ -113,9 +117,7 @@ npm install
 npm run dev
 ```
 
-Open the frontend at:
-
-http://localhost:5173/
+Open the local URL displayed by Vite in your terminal (usually http://localhost:5173/). If that port is occupied, Vite will automatically select another port.
 
 ## Current Status
 
